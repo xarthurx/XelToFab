@@ -38,7 +38,8 @@ cd XelToFab
 uv sync
 ```
 
-This installs all core dependencies: `numpy`, `scipy`, `scikit-image`, `trimesh`, `pydantic`, `matplotlib`, and `click`.
+`uv sync` installs the core and development dependencies from `uv.lock`.
+The pipeline requires `scikit-image` 0.26 or later to remove small components.
 
 You can also install the development version directly from GitHub:
 
@@ -54,17 +55,17 @@ uv add git+https://github.com/xarthurx/XelToFab.git
 
 ## Optional format support
 
-Some input formats require additional libraries. Install everything at once:
+To read all supported input formats, install the `all-formats` extra.
 
 ```bash
-uv sync --all-extras
+uv sync --extra all-formats
 ```
 
-Or install individual extras selectively:
+For a specific format, select the corresponding extra.
 
 | Extra | Command | Adds support for |
 |-------|---------|------------------|
-| `vtk` | `uv sync --extra vtk` | `.vtk`, `.vtr`, `.vti` files (via PyVista) |
+| `vtk` | `uv sync --extra vtk` | `.vtk`, `.vtr`, `.vti` files (via PyVista 0.45 or later) |
 | `hdf5` | `uv sync --extra hdf5` | `.h5`, `.hdf5`, `.xdmf` files (via h5py) |
 | `all-formats` | `uv sync --extra all-formats` | All optional formats |
 

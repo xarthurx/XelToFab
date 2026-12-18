@@ -17,7 +17,7 @@ classifiers = [
 dependencies = [
   "numpy",
   "scipy",
-  "scikit-image",
+  "scikit-image>=0.26",
   "trimesh",
   "pydantic>=2.12.5",
   "matplotlib>=3.10.8",
@@ -30,13 +30,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-vtk = ["pyvista>=0.43"]
+vtk = ["pyvista>=0.45"]
 hdf5 = ["h5py>=3.10"]
 mesh-quality = ["pymeshlab>=2023.12", "gpytoolbox>=0.3.0"]
 manifold = ["manifold3d>=3.0"]
 cuda = ["isoext>=0.5,<0.6"]
-all-formats = ["pyvista>=0.43", "h5py>=3.10"]
-all = ["pyvista>=0.43", "h5py>=3.10", "pymeshlab>=2023.12", "gpytoolbox>=0.3.0", "manifold3d>=3.0"]
+all-formats = ["pyvista>=0.45", "h5py>=3.10"]
+all = ["pyvista>=0.45", "h5py>=3.10", "pymeshlab>=2023.12", "gpytoolbox>=0.3.0", "manifold3d>=3.0"]
 
 [project.urls]
 Homepage = "https://xeltofab.ethz.ch"
