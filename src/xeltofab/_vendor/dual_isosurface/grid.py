@@ -97,7 +97,7 @@ class Grid:
     def shape(self):
         return self.xyz.shape[:3]
 
-    def ravel_nd(self, nd_indices: np.ndarray, shape: tuple[int, ...]) -> np.ndarray:
+    def ravel_nd(self, nd_indices: np.ndarray, shape: tuple[int, ...]) -> np.ndarray | np.intp:
         return np.ravel_multi_index(list(nd_indices.T), dims=shape)
 
     def unravel_nd(self, indices: np.ndarray, shape: tuple[int, ...]) -> np.ndarray:
