@@ -378,3 +378,39 @@ Images output to `website/public/images/getting-started/` and embedded in MDX pa
 **Resolution:** Awaited `llms().index()`. Merged MDX components with `Object.assign({}, defaults, { MeshViewer }, components)`, which keeps the intersection type and needs no cast. Removed the stale, tracked `website/package-lock.json`; `bun.lock` is now the only lockfile. Verified with `bun run types:check`, `bun run build`, and a headless Chromium check showing the MeshViewer canvases render with no console errors. Fix: `e7cbff8`
 
 **Prevention:** Run `bun run types:check` after any fumadocs bump. In files that see react-three-fiber's JSX augmentation, avoid spreading `MDXComponents`-typed values.
+
+---
+
+### 2026-12-18 — Minimum versions for component removal and mesh quality
+
+**Problem:** All six tests in `test_preprocess.py` failed with scikit-image 0.25.2. The VTK extras also allowed PyVista versions without `cell_quality()`.
+
+**Root cause:** The manifest allowed older versions than the code supports. The lockfile hid both problems. The `max_size` parameter of `remove_small_objects()` requires scikit-image 0.26. PyVista added `cell_quality()` in 0.45.
+
+**Resolution:** Set both minimum versions and update the installation guide. The 70 tests for preprocessing, extrusion, quality, plots, and VTK input passed with scikit-image 0.26.0 and PyVista 0.45.0. Fix: `262129c`
+
+**Prevention:** When a call requires a new API, check the minimum version in each affected extra. Test the minimum versions separately from the lockfile.
+
+---
+
+### 2026-12-18 — NumPy index types in the dual isosurface grid
+
+**Problem:** After the dependency update, `ty` reported a return type error in `Grid.ravel_nd()`.
+
+**Root cause:** The annotation allowed only an array. NumPy returns an integer for one coordinate and an array for a batch of coordinates.
+
+**Resolution:** The return type now includes `np.intp`. Both input shapes gave the expected indices. Fix: `05132a3`
+
+**Prevention:** Check both scalar and batch inputs for functions that call NumPy overloads.
+
+---
+
+### 2026-12-18 — Website paths with TypeScript 7
+
+**Problem:** TypeScript 7 rejected the website configuration with TS5102 and TS5090.
+
+**Root cause:** TypeScript 7 removed `baseUrl`. The alias for the generated Fumadocs collection used `.source/*` without a relative path prefix.
+
+**Resolution:** Remove `baseUrl` and use `./.source/*` for the collection. Fix: `1a0c89d`
+
+**Prevention:** When the TypeScript version changes, run `bun run types:check` and `bun run build` in `website/`.
